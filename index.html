@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HabitFlow — Habit & Streak Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">H</div>
+                <div>
+                    <h2>HabitFlow</h2>
+                    <span>Stay consistent</span>
+                </div>
+            </div>
+
+            <nav class="nav">
+
+                <p class="nav-label">MAIN</p>
+
+                <button class="nav-item active" data-page="dashboard">
+                    <span>⌂</span>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="nav-item" data-page="habits">
+                    <span>✓</span>
+                    <span>My Habits</span>
+                </button>
+
+                <button class="nav-item" data-page="calendar">
+                    <span>▦</span>
+                    <span>Calendar</span>
+                </button>
+
+                <button class="nav-item" data-page="statistics">
+                    <span>◒</span>
+                    <span>Statistics</span>
+                </button>
+
+                <p class="nav-label">MORE</p>
+
+                <button class="nav-item" data-page="achievements">
+                    <span>🏆</span>
+                    <span>Achievements</span>
+                </button>
+
+                <button class="nav-item" data-page="settings">
+                    <span>⚙</span>
+                    <span>Settings</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+                    <div class="avatar">V</div>
+                    <div>
+                        <strong id="sidebarName">Vaibhav</strong>
+                        <small>Habit Builder</small>
+                    </div>
+                </div>
+
+                <button class="theme-button" id="themeBtn">
+                    <span id="themeIcon">☾</span>
+                    <span>Theme</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN ================= -->
+        <main class="main">
+
+            <!-- HEADER -->
+            <header class="header">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    ☰
+                </button>
+
+                <div class="header-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">Track your progress and build better habits.</p>
+                </div>
+
+                <div class="header-actions">
+
+                    <button class="icon-btn" id="globalSearchBtn" title="Search">
+                        ⌕
+                    </button>
+
+                    <button class="icon-btn" title="Notifications">
+                        ♢
+                        <i></i>
+                    </button>
+
+                    <div class="header-avatar">V</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= CONTENT ================= -->
+            <section class="content" id="content">
+
+                <!-- DASHBOARD -->
+                <div class="page active-page" id="dashboardPage">
+
+                    <div class="welcome-section">
+
+                        <div>
+                            <span class="eyebrow">YOUR DAILY JOURNEY</span>
+                            <h2 id="greeting">Good Evening, Vaibhav 👋</h2>
+                            <p>Small steps every day create extraordinary results.</p>
+                        </div>
+
+                        <button class="primary-btn" id="dashboardAddBtn">
+                            <span>+</span>
+                            Add Habit
+                        </button>
+
+                    </div>
+
+
+                    <!-- STAT CARDS -->
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Today's Progress</span>
+                                <div class="stat-icon blue">✓</div>
+                            </div>
+
+                            <div class="stat-value" id="todayProgress">0%</div>
+
+                            <div class="progress">
+                                <div class="progress-fill blue-fill" id="todayProgressBar"></div>
+                            </div>
+
+                            <small id="todayProgressText">0 of 0 completed</small>
+                        </div>
+
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Current Streak</span>
+                                <div class="stat-icon orange">🔥</div>
+                            </div>
+
+                            <div class="stat-value">
+                                <span id="currentStreak">0</span>
+                                <small>days</small>
+                            </div>
+
+                            <small>Keep the momentum going</small>
+                        </div>
+
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Best Streak</span>
+                                <div class="stat-icon purple">🏆</div>
+                            </div>
+
+                            <div class="stat-value">
+                                <span id="bestStreak">0</span>
+                                <small>days</small>
+                            </div>
+
+                            <small>Your personal record</small>
+                        </div>
+
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Completion Rate</span>
+                                <div class="stat-icon green">↗</div>
+                            </div>
+
+                            <div class="stat-value" id="completionRate">0%</div>
+
+                            <small>Overall consistency</small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- DASHBOARD GRID -->
+                    <div class="dashboard-grid">
+
+                        <div class="panel today-panel">
+
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Today's Habits</h3>
+                                    <p>Complete your daily commitments.</p>
+                                </div>
+
+                                <button class="text-btn" data-page-link="habits">
+                                    View all →
+                                </button>
+                            </div>
+
+                            <div id="todayHabits" class="habit-list"></div>
+
+                        </div>
+
+
+                        <div class="panel weekly-panel">
+
+                            <div class="panel-header">
+                                <div>
+                                    <h3>This Week</h3>
+                                    <p>Your consistency at a glance.</p>
+                                </div>
+                            </div>
+
+                            <div class="week-days" id="weekDays"></div>
+
+                            <div class="weekly-score">
+                                <div>
+                                    <span>Weekly completion</span>
+                                    <strong id="weeklyPercentage">0%</strong>
+                                </div>
+
+                                <div class="progress large">
+                                    <div class="progress-fill" id="weeklyBar"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUOTE -->
+                    <div class="quote-card">
+
+                        <div class="quote-icon">“</div>
+
+                        <div>
+                            <p id="quoteText">
+                                Success is the sum of small efforts, repeated day in and day out.
+                            </p>
+                            <span>— Robert Collier</span>
+                        </div>
+
+                        <button id="newQuoteBtn">↻</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HABITS PAGE -->
+                <div class="page" id="habitsPage">
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">YOUR ROUTINE</span>
+                            <h2>My Habits</h2>
+                            <p>Create, manage and track your habits.</p>
+                        </div>
+
+                        <button class="primary-btn" id="addHabitBtn">
+                            + Add Habit
+                        </button>
+
+                    </div>
+
+                    <div class="toolbar">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input type="text" id="habitSearch" placeholder="Search habits...">
+                        </div>
+
+                        <div class="filter-buttons">
+                            <button class="filter active" data-filter="all">All</button>
+                            <button class="filter" data-filter="active">Active</button>
+                            <button class="filter" data-filter="paused">Paused</button>
+                        </div>
+
+                    </div>
+
+                    <div class="habits-grid" id="allHabits"></div>
+
+                </div>
+
+
+                <!-- CALENDAR PAGE -->
+                <div class="page" id="calendarPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="eyebrow">HISTORY</span>
+                            <h2>Calendar</h2>
+                            <p>See your consistency day by day.</p>
+                        </div>
+                    </div>
+
+                    <div class="calendar-panel">
+
+                        <div class="calendar-header">
+
+                            <button class="icon-btn" id="prevMonth">‹</button>
+
+                            <h3 id="calendarMonth">October 2026</h3>
+
+                            <button class="icon-btn" id="nextMonth">›</button>
+
+                        </div>
+
+                        <div class="calendar-weekdays">
+                            <span>MON</span>
+                            <span>TUE</span>
+                            <span>WED</span>
+                            <span>THU</span>
+                            <span>FRI</span>
+                            <span>SAT</span>
+                            <span>SUN</span>
+                        </div>
+
+                        <div class="calendar-grid" id="calendarGrid"></div>
+
+                    </div>
+
+                    <div class="calendar-legend">
+                        <span><i class="legend completed"></i> Completed</span>
+                        <span><i class="legend partial"></i> Partial</span>
+                        <span><i class="legend missed"></i> Missed</span>
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS PAGE -->
+                <div class="page" id="statisticsPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="eyebrow">ANALYTICS</span>
+                            <h2>Statistics</h2>
+                            <p>Understand your progress and consistency.</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Habits</span>
+                                <div class="stat-icon blue">✓</div>
+                            </div>
+                            <div class="stat-value" id="totalHabitsStat">0</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Completions</span>
+                                <div class="stat-icon green">✓</div>
+                            </div>
+                            <div class="stat-value" id="totalCompletionsStat">0</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Best Streak</span>
+                                <div class="stat-icon purple">🔥</div>
+                            </div>
+                            <div class="stat-value">
+                                <span id="bestStreakStat">0</span>
+                                <small>days</small>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Consistency</span>
+                                <div class="stat-icon orange">%</div>
+                            </div>
+                            <div class="stat-value" id="consistencyStat">0%</div>
+                        </div>
+
+                    </div>
+
+                    <div class="charts-grid">
+
+                        <div class="panel chart-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Weekly Activity</h3>
+                                    <p>Completed habits this week.</p>
+                                </div>
+                            </div>
+
+                            <div class="bar-chart" id="weeklyChart"></div>
+                        </div>
+
+                        <div class="panel chart-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Habit Performance</h3>
+                                    <p>Completion by habit.</p>
+                                </div>
+                            </div>
+
+                            <div id="habitPerformance"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACHIEVEMENTS -->
+                <div class="page" id="achievementsPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="eyebrow">REWARDS</span>
+                            <h2>Achievements</h2>
+                            <p>Every consistent action deserves recognition.</p>
+                        </div>
+                    </div>
+
+                    <div class="achievement-grid" id="achievementGrid"></div>
+
+                </div>
+
+
+                <!-- SETTINGS -->
+                <div class="page" id="settingsPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="eyebrow">PREFERENCES</span>
+                            <h2>Settings</h2>
+                            <p>Customize your HabitFlow experience.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-container">
+
+                        <div class="settings-section">
+
+                            <div class="settings-title">
+                                <h3>Profile</h3>
+                                <p>Manage your personal information.</p>
+                            </div>
+
+                            <div class="settings-form">
+
+                                <div class="form-group">
+                                    <label>Your Name</label>
+                                    <input type="text" id="profileName" value="Vaibhav">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profileEmail" value="hello@example.com">
+                                </div>
+
+                            </div>
+
+                            <button class="primary-btn" id="saveProfile">
+                                Save Profile
+                            </button>
+
+                        </div>
+
+
+                        <div class="settings-section">
+
+                            <div class="settings-title">
+                                <h3>Appearance</h3>
+                                <p>Choose how HabitFlow looks.</p>
+                            </div>
+
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Dark Mode</strong>
+                                    <span>Use the dark premium interface.</span>
+                                </div>
+
+                                <label class="switch">
+                                    <input type="checkbox" id="darkToggle" checked>
+                                    <span></span>
+                                </label>
+                            </div>
+
+                        </div>
+
+
+                        <div class="settings-section">
+
+                            <div class="settings-title">
+                                <h3>Data Management</h3>
+                                <p>Backup or reset your habit data.</p>
+                            </div>
+
+                            <div class="data-actions">
+
+                                <button class="secondary-btn" id="exportData">
+                                    ↓ Export Data
+                                </button>
+
+                                <button class="secondary-btn" id="importDataBtn">
+                                    ↑ Import Data
+                                </button>
+
+                                <input type="file" id="importData" accept=".json" hidden>
+
+                                <button class="danger-btn" id="resetData">
+                                    Reset All Data
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= MODAL ================= -->
+
+    <div class="modal-overlay" id="modalOverlay">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="eyebrow">NEW ROUTINE</span>
+                    <h2 id="modalTitle">Create Habit</h2>
+                </div>
+
+                <button class="close-btn" id="closeModal">×</button>
+
+            </div>
+
+            <form id="habitForm">
+
+                <input type="hidden" id="editHabitId">
+
+                <div class="form-group">
+                    <label>Habit Name</label>
+                    <input type="text" id="habitName" placeholder="e.g. Morning Exercise" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="habitDescription" placeholder="What do you want to achieve?"></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Category</label>
+
+                        <select id="habitCategory">
+                            <option>Health</option>
+                            <option>Learning</option>
+                            <option>Productivity</option>
+                            <option>Mindfulness</option>
+                            <option>Personal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Frequency</label>
+
+                        <select id="habitFrequency">
+                            <option value="daily">Daily</option>
+                            <option value="weekdays">Weekdays</option>
+                            <option value="weekends">Weekends</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Icon</label>
+                        <select id="habitIcon">
+                            <option>🏃</option>
+                            <option>📚</option>
+                            <option>💧</option>
+                            <option>🧘</option>
+                            <option>💻</option>
+                            <option>😴</option>
+                            <option>🎯</option>
+                            <option>✍️</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reminder</label>
+                        <input type="time" id="habitReminder">
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="secondary-btn" id="cancelModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Save Habit
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div class="toast" id="toast">
+        <span>✓</span>
+        <p>Success</p>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
